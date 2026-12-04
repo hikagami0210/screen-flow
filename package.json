@@ -1,0 +1,14 @@
+{
+  "name": "screen-flow",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "build": "node build.ts",
+    "image": "npm exec --yes --package=@mermaid-js/mermaid-cli@12.2.0 -- mmdc -b white -s 2"
+  },
+  "dependencies": {
+    "yaml": "^2.8.3",
+    "zod": "^4.3.6"
+  }
+}

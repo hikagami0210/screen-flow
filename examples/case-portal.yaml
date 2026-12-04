@@ -1,0 +1,122 @@
+title: 案件ポータル
+
+audiences:
+  internal: 社内ユーザー
+  external: 社外ユーザー
+  admin: 管理者
+
+screens:
+  login:
+    name: ログイン
+    path: /login
+  dashboard:
+    name: 社内ダッシュボード
+    path: /dashboard
+    audiences: [internal, admin]
+  portal:
+    name: 顧客ポータル
+    path: /portal
+    audiences: [external]
+  cases:
+    name: 案件一覧
+    path: /cases
+  case-detail:
+    name: 案件詳細
+    path: '/cases/:id'
+  request-form:
+    name: 申請フォーム
+    path: /requests/edit
+    audiences: [external]
+  request-confirm:
+    name: 申請内容の確認
+    path: /requests/confirm
+    audiences: [external]
+  request-complete:
+    name: 申請完了
+    path: /requests/complete
+    audiences: [external]
+  case-review:
+    name: 案件審査
+    path: '/cases/:id/review'
+    audiences: [internal, admin]
+  user-admin:
+    name: ユーザー管理
+    path: /admin/users
+    audiences: [admin]
+
+external:
+  notification-email: 案件通知メール
+
+transitions:
+  - from: login
+    to: dashboard
+    via: ログインボタン
+    when: 通常ログイン
+  - from: login
+    to: portal
+    via: ログインボタン
+    when: 通常ログイン
+  - from: dashboard
+    to: cases
+    via: サイドナビ「案件一覧」
+  - from: portal
+    to: cases
+    via: ヘッダーナビ「案件一覧」
+  - from: cases
+    to: case-detail
+    via: 一覧の案件名リンク
+  - from: case-detail
+    to: cases
+    via: パンくず「案件一覧」
+  - from: portal
+    to: request-form
+    via: ボタン「新規申請」
+  - from: request-form
+    to: request-form
+    via: ボタン「確認へ」
+    when: 入力エラー
+  - from: request-form
+    to: request-confirm
+    via: ボタン「確認へ」
+    when: 入力チェックOK
+  - from: request-confirm
+    to: request-form
+    via: ボタン「入力に戻る」
+  - from: request-confirm
+    to: request-complete
+    via: ボタン「送信」
+  - from: request-complete
+    to: case-detail
+    via: リンク「案件詳細」
+  - from: case-detail
+    to: request-form
+    via: ボタン「修正して再申請」
+    when: 差し戻し済み
+  - from: case-detail
+    to: case-review
+    via: ボタン「審査を開始」
+    when: 審査待ち
+  - from: case-review
+    to: case-detail
+    via: ボタン「承認」
+  - from: case-review
+    to: case-detail
+    via: ボタン「差し戻す」
+  - from: dashboard
+    to: user-admin
+    via: 管理メニュー「ユーザー管理」
+  - from: notification-email
+    to: case-detail
+    via: メール本文「案件を開く」
+    when: ログイン済み
+    audiences: [external]
+  - from: notification-email
+    to: login
+    via: メール本文「案件を開く」
+    when: 未ログイン
+    audiences: [external]
+  - from: login
+    to: case-detail
+    via: ログインボタン
+    when: 通知メールから遷移
+    audiences: [external]
