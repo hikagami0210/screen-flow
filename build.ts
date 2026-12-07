@@ -110,13 +110,13 @@ function markdown(title: string, screens: ReturnType<typeof view>["screens"], au
   return `# ${md(title)}\n\n## 画面一覧\n\n${table}\n\n## 画面遷移図\n\n${fence}mermaid\n${mermaid}${fence}\n`;
 }
 
-const input = process.argv[2] ?? "examples/case-portal.yaml";
+const root = import.meta.dirname;
+const input = process.argv[2] ?? join(root, ".agents/skills/create-screen-flow/examples/case-portal.yaml");
 const data = definition.parse(parse(readFileSync(input, "utf8")));
 validateReferences(data);
 
 const views = { all: "全体", ...data.audiences };
 
-const root = import.meta.dirname;
 const output = join(root, "dist");
 const staging = mkdtempSync(join(root, ".screen-flow-"));
 const generated = join(staging, "generated");

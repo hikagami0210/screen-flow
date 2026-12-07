@@ -31,11 +31,18 @@ flowchart LR
 
 ## 入力元を選んで画面一覧と遷移図を作る
 
-このプロジェクトをCodexで開き、次のように伝える。
+リポジトリのルートを開く。スキルは `.agents/skills/create-screen-flow/SKILL.md` にあり、各クライアントが同じファイルを読み込む。サンプルYAMLもスキルフォルダの `examples/` に入っている。
 
-```text
-$create-screen-flow 画面一覧と遷移図を作りたい。
-```
+| クライアント | 呼び出し方 |
+| --- | --- |
+| Codex | チャットで `$create-screen-flow` を選ぶ。 |
+| GitHub Copilot Chat（VS CodeのAgentモード） | チャットで `/create-screen-flow` を選ぶ。 |
+| GitHub Copilot CLI | リポジトリのルートで対話セッションを起動し、`/create-screen-flow` を使う。 |
+| CursorのAgent | チャットで `/create-screen-flow` を選ぶ。 |
+
+「画面一覧と遷移図を作りたい」と伝える。メニューにスキルが表示されない場合は、チャットで「`.agents/skills/create-screen-flow/SKILL.md` を読んで、画面一覧と遷移図を作って」と指定できる。
+
+スキル配置と呼び出し方の詳細は各クライアントの公式ガイドを参照する。[Codex](https://developers.openai.com/codex/skills)、[GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)、[VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills#_use-skills-as-slash-commands)、[Cursor](https://cursor.com/docs/context/skills)
 
 最初に「Figmaから」「ドキュメントから」「対話で」の3択が出る。依頼に入力元を書いておけば、その方法で始められる。
 
@@ -45,7 +52,7 @@ $create-screen-flow 画面一覧と遷移図を作りたい。
 | ドキュメント | Confluenceの対象ページ、仕様書の該当箇所、貼り付けたメモなど。 |
 | 対話 | 「誰が何をするアプリか」を一言。画面の順番や操作は続く質問に答える。 |
 
-Codexが画面と遷移の候補を整理し、判断に必要なことを聞いたうえでYAMLにまとめる。新規なら通常は `screens.yaml` に保存し、検証して `dist/all.md` とユーザー種別ごとの図を生成する。既存の定義を直すときは、そのファイル名と変更内容を伝える。
+エージェントが画面と遷移の候補を整理し、判断に必要なことを聞いたうえでYAMLにまとめる。新規なら通常は `screens.yaml` に保存し、検証して `dist/all.md` とユーザー種別ごとの図を生成する。既存の定義を直すときは、そのファイル名と変更内容を伝える。
 
 ## サンプルを生成する
 
@@ -57,7 +64,7 @@ npm run build
 mo dist/all.md
 ```
 
-`npm run build` は `examples/case-portal.yaml` を使う。別のYAMLは `npm run build -- path/to/screens.yaml` で指定できる。プレビューには `mo` など、Mermaidに対応したMarkdownビューアーを使う。
+`npm run build` はスキルに同梱した `.agents/skills/create-screen-flow/examples/case-portal.yaml` を使う。別のYAMLは `npm run build -- path/to/screens.yaml` で指定できる。プレビューには `mo` など、Mermaidに対応したMarkdownビューアーを使う。
 
 ## 遷移図を画像に書き出す
 
@@ -131,5 +138,5 @@ flowchart LR
 | `dist/*.mmd` | Mermaid定義 |
 | `npm run image` の `-o` で指定したファイル | 遷移図だけを書き出したPNG・SVG |
 | `build.ts` | 検証・抽出・書き出しを実行するスクリプト |
-| `examples/case-portal.yaml` | 社内・社外・管理者を含むサンプル定義 |
+| `.agents/skills/create-screen-flow/examples/case-portal.yaml` | 社内・社外・管理者を含むサンプル定義 |
 | `.agents/skills/create-screen-flow/SKILL.md` | 入力元ごとに画面定義を作成・更新し、出力を検証するための手順 |
